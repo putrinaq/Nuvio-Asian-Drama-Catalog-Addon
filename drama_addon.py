@@ -309,7 +309,7 @@ def catalog_entry(catalog_id):
 
 MANIFEST = {
     "id": "com.putrinaqibah.asian-drama",
-    "version": "1.13.3",
+    "version": "1.13.4",
     "name": "Asian Drama & Movies",
     # Served by nginx straight from /opt/drama-addon/logo.jpg (512x512).
     "logo": "https://nuvio.putrinaqibah.com/drama/logo.jpg",
@@ -1813,7 +1813,8 @@ STATIC_FILES = {
     f"{BASE_PATH}/logo.jpg": (os.path.join(WEB_DIR, "..", "logo.jpg"), "image/jpeg"),
     **{f"{BASE_PATH}/static/{name}": (os.path.join(WEB_DIR, "static", name), content_type) for name, content_type in (
         ("configure.js", "text/javascript; charset=utf-8"), ("config-core.js", "text/javascript; charset=utf-8"),
-        ("configure.css", "text/css; charset=utf-8"), ("bg.jpg", "image/jpeg"), ("bg-small.jpg", "image/jpeg"))},
+        ("configure.css", "text/css; charset=utf-8"), ("bg.jpg", "image/jpeg"), ("bg-small.jpg", "image/jpeg"),
+        ("tmdb.svg", "image/svg+xml"))},
 }
 _page_cache = {"mtime": None, "body": b""}
 

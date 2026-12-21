@@ -97,7 +97,7 @@ input, textarea, select { font-size: 16px; }
   background: #05060f url("bg.jpg") center / cover no-repeat;
 }
 @media (max-width: 700px) {
-  .sky { background-image: url("bg-small.jpg"); }
+  .sky { background-image: url("bg-small.jpg?v=2"); }  /* tall, 1296x2400: phone screens are sharp */
 }
 
 .sky-glow {
@@ -911,6 +911,8 @@ input, textarea, select { font-size: 16px; }
   font-size: 0.85rem;
   text-align: center;
 }
+
+.footer-tmdb { display: inline-block; margin-top: 14px; opacity: 0.85; }
 
 .noscript {
   margin: 24px;

@@ -248,7 +248,7 @@ check("HEAD: headers without a body", [(s, int(h["Content-Length"]) > 0, b) for 
       [(200, True, b"")] * 3)
 check("/drama/ serves the page", get("/drama/")[0], 200)
 page = open(os.path.join(real_web, "configure.html"), encoding="utf-8").read()
-wanted = set(re.findall(r'(?:href|src)="(/drama/[^"?]+\.(?:js|css|jpg))', page)) | {"/drama/static/config-core.js", "/drama/static/bg.jpg"}
+wanted = set(re.findall(r'(?:href|src)="(/drama/[^"?]+\.(?:js|css|jpg|svg))', page)) | {"/drama/static/config-core.js", "/drama/static/bg.jpg", "/drama/static/bg-small.jpg"}
 check("every file the page uses is served", {path: get(path)[0] for path in wanted}, {path: 200 for path in wanted})
 check("scripts have a script's type", get("/drama/static/configure.js")[1]["Content-Type"], "text/javascript; charset=utf-8")
 check("nothing else from the folder", [get(p)[0] for p in ("/drama/static/../drama_addon.py", "/drama/static/%2e%2e/configure.html", "/drama/static/x")], [404] * 3)
