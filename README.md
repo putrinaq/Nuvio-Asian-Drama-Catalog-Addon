@@ -70,20 +70,40 @@ Something else? [Open an issue](https://github.com/putrinaq/Nuvio-Asian-Drama-Ca
 
 ## Run it yourself
 
-Self-hosting is welcome. You need Python 3.10 or newer and a free
-[TMDB API key](https://www.themoviedb.org/settings/api). There is nothing else to install; Pillow is
-optional, and lets the addon skip logos too dark to read.
+Self-hosting is welcome. You need a free [TMDB API key](https://www.themoviedb.org/settings/api) and either
+Docker or Python. First, get the code:
 
 ```bash
 git clone https://github.com/putrinaq/Nuvio-Asian-Drama-Catalog-Addon.git
 cd Nuvio-Asian-Drama-Catalog-Addon
+```
+
+### With Docker
+
+```bash
+cp .env.example .env      # then open .env and add your TMDB key
+docker compose up -d
+```
+
+To update later: `git pull && docker compose up -d --build`
+
+### With Python
+
+Python 3.10 or newer, with nothing else to install. Pillow is optional, and lets the addon skip logos too dark
+to read.
+
+```bash
 TMDB_API_KEY=your_key python3 drama_addon.py
 ```
 
-Then open http://127.0.0.1:5341/drama/configure and install from there.
+### Then
 
-- **Other devices:** set `LISTEN_HOST=0.0.0.0` to reach it from your network. On the internet, put it behind
-  HTTPS with a reverse proxy such as Caddy or nginx.
+Open http://localhost:5341/drama/configure and install from there.
+
+- **Other devices:** open the page by your computer's address instead of `localhost`, for example
+  `http://192.168.1.10:5341/drama/configure`. With Python, also set `LISTEN_HOST=0.0.0.0`. Some apps only accept
+  HTTPS addresses.
+- **On the internet:** put it behind HTTPS with a reverse proxy such as Caddy or nginx.
 - **Saved lists:** Trending, Airing now, Top rated and drama genres use lists I keep on my server. Your copy
   downloads them every 6 hours. My server sees your server's IP address, but not your keys or what you watch.
 - **Without that data,** those rows fall back to TMDB and drama genres stay empty. Set `MDL_LISTS_URL=` (empty)

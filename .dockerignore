@@ -1,0 +1,5 @@
+# Only what the image needs. Above all, never .env.
+*
+!drama_addon.py
+!logo.jpg
+!web

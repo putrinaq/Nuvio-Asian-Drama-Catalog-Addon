@@ -1,0 +1,15 @@
+services:
+  asian-drama:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Behind a reverse proxy on the same machine, use "127.0.0.1:5341:5341" instead.
+      - "5341:5341"
+    environment:
+      TMDB_API_KEY: ${TMDB_API_KEY:?Put your TMDB key in a file named .env (copy .env.example)}
+    volumes:
+      - asian-drama-data:/data
+    mem_limit: 256m
+
+volumes:
+  asian-drama-data:
