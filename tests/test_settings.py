@@ -78,6 +78,7 @@ manifest = d.manifest_for(full)
 check("manifest rows in order", [c["id"] for c in manifest["catalogs"]],
       ["jp-airing", "jp-new", "kr-airing", "kr-new", "kr-upcoming", "kr-popular", "kr-movie-popular", *SEARCH])
 check("default manifest untouched", d.manifest_for(None) is d.MANIFEST, True)
+check("no ownership signature unless it is set", "stremioAddonsConfig" in d.MANIFEST, False)
 check("configurable", d.MANIFEST["behaviorHints"]["configurable"], True)
 check("default settings = every row",
       len(d.manifest_for(d.default_settings())["catalogs"]), len(d.MANIFEST["catalogs"]))

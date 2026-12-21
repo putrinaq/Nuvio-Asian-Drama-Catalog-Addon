@@ -309,7 +309,7 @@ def catalog_entry(catalog_id):
 
 MANIFEST = {
     "id": "com.putrinaqibah.asian-drama",
-    "version": "1.13.2",
+    "version": "1.13.3",
     "name": "Asian Drama & Movies",
     # Served by nginx straight from /opt/drama-addon/logo.jpg (512x512).
     "logo": "https://nuvio.putrinaqibah.com/drama/logo.jpg",
@@ -335,6 +335,10 @@ MANIFEST = {
     ],
     "behaviorHints": {"configurable": True, "configurationRequired": False},
 }
+# Proves to stremio-addons.net who owns the addon listed there. Only set on the server it lists.
+STREMIO_ADDONS_SIGNATURE = os.environ.get("STREMIO_ADDONS_SIGNATURE", "").strip()
+if STREMIO_ADDONS_SIGNATURE:
+    MANIFEST["stremioAddonsConfig"] = {"issuer": "https://stremio-addons.net", "signature": STREMIO_ADDONS_SIGNATURE}
 
 
 class UpstreamError(Exception):
