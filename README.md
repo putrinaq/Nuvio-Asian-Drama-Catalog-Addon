@@ -4,8 +4,8 @@
 
 # Asian Drama & Movies
 
-Browse and search Korean, Chinese, Japanese, Thai, Taiwanese, Hong Kong and Filipino dramas and movies
-in [Nuvio](https://github.com/NuvioMedia) and Stremio.
+A K-drama and Asian drama catalog addon for Nuvio and Stremio. Browse and search Korean, Chinese, Japanese, Thai, Taiwanese, Hong Kong and Filipino dramas and movies
+in [Nuvio](https://github.com/NuvioMedia) or Stremio.
 
 **[Configure and install](https://nuvio.putrinaqibah.com/drama/configure)**
 

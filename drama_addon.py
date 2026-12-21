@@ -309,7 +309,7 @@ def catalog_entry(catalog_id):
 
 MANIFEST = {
     "id": "com.putrinaqibah.asian-drama",
-    "version": "1.13.1",
+    "version": "1.13.2",
     "name": "Asian Drama & Movies",
     # Served by nginx straight from /opt/drama-addon/logo.jpg (512x512).
     "logo": "https://nuvio.putrinaqibah.com/drama/logo.jpg",
@@ -1876,7 +1876,7 @@ class Handler(BaseHTTPRequestHandler):
         configured = SETTINGS_PATH.match(path)
         if configured and configured.group("token") not in RESERVED_SEGMENTS:
             if configured.group("rest").rstrip("/") == "/configure":
-                return self.reply_page()  # the page reads the settings from its own address
+                return self.reply_page(personal=True)  # the page reads the settings from its own address
             try:
                 settings = decode_settings(configured.group("token"))
             except SettingsError as error:
@@ -1912,7 +1912,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply_json({"ok": False, "reason": "Bad request."}, status=400, cache_seconds=0)
         self.reply_json(check_mdblist_key(key), cache_seconds=0)
 
-    def reply_page(self):
+    def do_HEAD(self):
+        self.do_GET()  # send_body leaves the body out
+
+    def send_body(self, body):
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def reply_page(self, personal=False):
         try:
             body = configure_page()
         except OSError:
@@ -1921,9 +1928,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/html; charset=utf-8")
         for name, value in PAGE_HEADERS.items():
             self.send_header(name, value)
+        if personal:  # such an address can carry someone's keys: keep it out of search engines
+            self.send_header("X-Robots-Tag", "noindex")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        self.send_body(body)
 
     def reply_file(self, file_path, content_type):
         try:
@@ -1937,7 +1946,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        self.send_body(body)
 
     def reply_catalog(self, path, settings):
         search = search_request(urllib.parse.urlsplit(self.path).path)
@@ -1995,7 +2004,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", f"public, max-age={cache_seconds}" if cache_seconds else "no-store")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        self.send_body(body)
 
     def log_message(self, fmt, *args):
         sys.stderr.write(redact(fmt % args) + "\n")

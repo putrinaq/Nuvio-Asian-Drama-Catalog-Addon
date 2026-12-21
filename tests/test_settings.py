@@ -241,6 +241,10 @@ cfg = token({"v": 1, "c": [{"i": "kr", "s": "a", "m": ""}], "t": 0, "p": "tmdb"}
 status, headers, raw = get("/drama/configure")
 check("configure page", (status, headers.get("Referrer-Policy"), raw[:15]), (200, "no-referrer", b"<!doctype html>"))
 check("configure page with settings", get(f"/drama/{cfg}/configure")[0], 200)
+check("search engines: the page yes, someone's own link no",
+      [get(p)[1].get("X-Robots-Tag") for p in ("/drama/configure", f"/drama/{cfg}/configure")], [None, "noindex"])
+check("HEAD: headers without a body", [(s, int(h["Content-Length"]) > 0, b) for s, h, b in (get(p, "HEAD") for p in ("/drama/configure", "/drama/manifest.json", "/drama/logo.jpg"))],
+      [(200, True, b"")] * 3)
 check("/drama/ serves the page", get("/drama/")[0], 200)
 page = open(os.path.join(real_web, "configure.html"), encoding="utf-8").read()
 wanted = set(re.findall(r'(?:href|src)="(/drama/[^"?]+\.(?:js|css|jpg))', page)) | {"/drama/static/config-core.js", "/drama/static/bg.jpg"}
