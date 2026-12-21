@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0920">
+  <title>Asian Drama &amp; Movies · Configure</title>
+  <meta name="description" content="Airing, new, upcoming and popular dramas and movies from Korea, China, Taiwan, Hong Kong, Japan, Thailand and the Philippines, for Nuvio and Stremio. Pick your countries and rows, poster style and your own TMDB and MDBList keys.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Asian Drama &amp; Movies, a Nuvio and Stremio addon">
+  <meta property="og:description" content="K-dramas, C-dramas, J-dramas and Thai dramas airing now, plus new, upcoming and popular movies. Web dramas, vertical short dramas and variety shows filtered out.">
+  <meta property="og:image" content="https://nuvio.putrinaqibah.com/drama/logo.jpg">
+  <meta property="og:url" content="https://nuvio.putrinaqibah.com/drama/configure">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/drama/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="/drama/static/configure.css?v=5">
+  <script type="module" src="/drama/static/configure.js?v=5"></script>
+</head>
+<body>
+  <a class="skip" href="#countries">Skip to settings</a>
+
+  <div class="sky" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <div class="sky-stars sky-stars-a"></div>
+    <div class="sky-stars sky-stars-b"></div>
+    <div class="meteor"></div>
+  </div>
+
+  <main class="page">
+    <header class="masthead" data-enter>
+      <img class="masthead-logo" src="/drama/logo.jpg" alt="" width="88" height="88">
+      <h1 class="masthead-title">Asian Drama <em>&amp;</em> Movies</h1>
+      <p class="kicker"><span class="spark" aria-hidden="true">✦</span> Configure your addon <span class="spark" aria-hidden="true">✦</span></p>
+      <p class="lede">Pick the countries and rows you want, choose how posters look, and add your own TMDB or MDBList key. Then install it in Nuvio or Stremio.</p>
+    </header>
+
+    <div class="layout">
+      <div class="column">
+        <section class="panel" id="countries" aria-labelledby="countries-title">
+          <h2 class="panel-title" id="countries-title"><span class="spark" aria-hidden="true">✦</span> Countries <span class="spark" aria-hidden="true">✦</span></h2>
+          <p class="panel-hint">Rows appear in this order. Drag a country by its handle, or use its arrows.</p>
+          <ol class="countries" id="country-list"></ol>
+        </section>
+
+        <section class="panel" id="extras" aria-labelledby="extras-title">
+          <h2 class="panel-title" id="extras-title"><span class="spark" aria-hidden="true">✦</span> Extra rows <span class="spark" aria-hidden="true">✦</span></h2>
+          <label class="setting">
+            <span class="setting-text">
+              <span class="setting-name">Trending this week</span>
+              <span class="setting-hint">What drama fans are watching right now, from any country. Comes first, and updates daily.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="trending-row" checked><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="setting">
+            <span class="setting-text">
+              <span class="setting-name">Top rated</span>
+              <span class="setting-hint">The highest-rated Asian dramas, whichever countries you pick, after your country rows.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="top-row" checked><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+        </section>
+      </div>
+
+      <div class="column">
+        <section class="panel" id="posters" aria-labelledby="posters-title">
+          <h2 class="panel-title" id="posters-title"><span class="spark" aria-hidden="true">✦</span> Posters <span class="spark" aria-hidden="true">✦</span></h2>
+          <fieldset class="choices">
+            <legend class="visually-hidden">Poster style</legend>
+            <label class="choice">
+              <input type="radio" name="poster" value="pp" checked>
+              <span class="choice-body">
+                <span class="choice-name">PostersPlus</span>
+                <span class="choice-hint">The Clean Notch style, with a wide version for landscape rows.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="poster" value="tmdb">
+              <span class="choice-body">
+                <span class="choice-name">TMDB</span>
+                <span class="choice-hint">The plain official poster.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="poster" value="custom">
+              <span class="choice-body">
+                <span class="choice-name">Your own link</span>
+                <span class="choice-hint">Your own poster service, such as your PostersPlus share link or RPDB.</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="template" id="template-box" hidden>
+            <label class="field-label" for="template">Poster link</label>
+            <input class="field" id="template" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://…/{tmdb_id}.jpg">
+            <div class="tokens" role="group" aria-label="Insert a placeholder">
+              <button type="button" class="token" data-token="{tmdb_id}">{tmdb_id}</button>
+              <button type="button" class="token" data-token="{imdb_id}">{imdb_id}</button>
+              <button type="button" class="token" data-token="{id}">{id}</button>
+              <button type="button" class="token" data-token="{type}">{type}</button>
+              <button type="button" class="token" data-token="{shape}">{shape}</button>
+            </div>
+            <p class="field-hint" id="template-hint">Add <code>?</code> to make one optional, like <code>{imdb_id?}</code>. With <code>{shape}</code> your service also draws the wide version. Titles your link can't cover get the TMDB poster.</p>
+            <p class="field-error" id="template-error" role="alert" hidden></p>
+            <p class="field-hint">Examples: <button type="button" class="link-button" data-example="https://api.ratingposterdb.com/YOUR_RPDB_KEY/imdb/poster-default/{imdb_id}.jpg?fallback=true">RPDB</button> · <button type="button" class="link-button" data-example="https://your-postersplus.example/poster?tmdb_id={tmdb_id}&amp;imdb_id={imdb_id?}&amp;type={type}&amp;shape={shape}">your own PostersPlus</button></p>
+          </div>
+
+          <div class="preview" aria-live="polite">
+            <p class="preview-label">Preview</p>
+            <div class="preview-row" id="preview-row"></div>
+          </div>
+        </section>
+
+        <section class="panel" id="keys" aria-labelledby="keys-title">
+          <h2 class="panel-title" id="keys-title"><span class="spark" aria-hidden="true">✦</span> Your keys <span class="spark" aria-hidden="true">✦</span></h2>
+          <p class="panel-hint">Both are optional.</p>
+
+          <div class="key">
+            <div class="key-head">
+              <label class="field-label" for="tmdb-key">TMDB key</label>
+              <a class="key-link" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">Get a free key</a>
+            </div>
+            <div class="key-row">
+              <input class="field" id="tmdb-key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="API key or read access token">
+              <button type="button" class="button button-quiet reveal" data-reveal="tmdb-key" aria-pressed="false">Show</button>
+              <button type="button" class="button button-quiet" id="check-tmdb">Check key</button>
+            </div>
+            <p class="field-hint">Used when the addon asks TMDB for something it hasn't stored yet. If TMDB rejects it, the addon uses its own key.</p>
+            <p class="key-status" id="tmdb-status" role="status"></p>
+          </div>
+
+          <div class="key">
+            <div class="key-head">
+              <label class="field-label" for="mdblist-key">MDBList key</label>
+              <a class="key-link" href="https://mdblist.com/preferences/" target="_blank" rel="noopener noreferrer">Get a free key</a>
+            </div>
+            <div class="key-row">
+              <input class="field" id="mdblist-key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your MDBList API key">
+              <button type="button" class="button button-quiet reveal" data-reveal="mdblist-key" aria-pressed="false">Show</button>
+              <button type="button" class="button button-quiet" id="check-mdblist">Check key</button>
+            </div>
+            <p class="field-hint">Adds IMDb, Rotten Tomatoes, Letterboxd and Metacritic scores to each title's description. The addon asks for up to 200 titles per request, so a free key's 1,000 a day goes a long way.</p>
+            <p class="key-status" id="mdblist-status" role="status"></p>
+          </div>
+
+          <p class="note">Your keys are kept only in your install link. The server uses them for your requests and doesn't store or log them. Anyone with your link can use your keys, so share this page, not your link.</p>
+        </section>
+
+        <section class="panel panel-install" id="install" aria-labelledby="install-title">
+          <h2 class="panel-title" id="install-title"><span class="spark" aria-hidden="true">✦</span> Install <span class="spark" aria-hidden="true">✦</span></h2>
+          <p class="summary" id="summary"></p>
+          <div class="install-actions">
+            <a class="button button-primary" id="install-nuvio" href="#">Install in Nuvio</a>
+            <a class="button button-secondary" id="install-stremio" href="#">Install in Stremio</a>
+          </div>
+          <label class="field-label" for="manifest-url">Install link</label>
+          <div class="key-row">
+            <input class="field field-mono" id="manifest-url" type="text" readonly>
+            <button type="button" class="button button-quiet copy" id="copy-link"><span class="copy-label">Copy link</span></button>
+          </div>
+          <p class="field-error" id="install-error" role="alert" hidden></p>
+          <div class="save-row">
+            <button type="button" class="button button-quiet save"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5"/></svg><span class="save-label">Save</span></button>
+            <p class="save-status" id="save-status" role="status"></p>
+          </div>
+          <p class="field-hint">Installed it before? Remove the old copy from your app's addon list after installing, so rows don't appear twice.</p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>Lists from <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDB</a> and other sources. Posters by PostersPlus, logos from fanart.tv and TMDB. Not affiliated with any of them. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </footer>
+  </main>
+
+  <div class="dock" id="dock">
+    <p class="dock-summary" id="dock-summary"></p>
+    <button type="button" class="button button-quiet save"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5"/></svg><span class="save-label">Save</span></button>
+    <a class="button button-primary dock-button" href="#install">Install</a>
+  </div>
+
+  <dialog class="done" id="done" aria-labelledby="done-title" aria-describedby="done-text">
+    <svg class="done-check" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="m20 33 8.5 8.5L45 24" pathLength="1"/></svg>
+    <h2 class="done-title" id="done-title"></h2>
+    <p class="done-rows" id="done-rows"></p>
+    <div class="done-text" id="done-text"></div>
+    <div class="done-actions">
+      <button type="button" class="button button-secondary" id="done-copy">Copy install link</button>
+      <button type="button" class="button button-primary" id="done-close">Done</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <template id="country-template">
+    <li class="country">
+      <div class="country-head">
+        <button type="button" class="handle" aria-describedby="countries-title">
+          <svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true"><circle cx="3" cy="4" r="1.6"/><circle cx="9" cy="4" r="1.6"/><circle cx="3" cy="10" r="1.6"/><circle cx="9" cy="10" r="1.6"/><circle cx="3" cy="16" r="1.6"/><circle cx="9" cy="16" r="1.6"/></svg>
+        </button>
+        <span class="country-code"></span>
+        <span class="country-name"></span>
+        <span class="country-moves">
+          <button type="button" class="arrow" data-move="-1"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3.5 3.5 8.5h3V13h3V8.5h3z"/></svg></button>
+          <button type="button" class="arrow" data-move="1"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 12.5 12.5 7.5h-3V3h-3v4.5h-3z"/></svg></button>
+        </span>
+        <span class="switch"><input type="checkbox" role="switch" class="country-on"><span class="switch-track" aria-hidden="true"></span></span>
+      </div>
+      <div class="country-lists">
+        <div class="chips" role="group" data-kind="series"><span class="chips-label">Dramas</span></div>
+        <div class="chips" role="group" data-kind="movies"><span class="chips-label">Movies</span></div>
+      </div>
+    </li>
+  </template>
+
+  <noscript><p class="noscript">This page needs JavaScript to build your install link. The default link is https://nuvio.putrinaqibah.com/drama/manifest.json</p></noscript>
+</body>
+</html>

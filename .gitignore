@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+*.env
+!*.env.example
+mdl_details.json
+# The owner's working notes, kept on their PC only.
+AGENTS.md
+CLAUDE.md

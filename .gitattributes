@@ -1,0 +1,2 @@
+# The server runs Linux, and deploys are checked by hash: keep LF on Windows.
+* text=auto eol=lf

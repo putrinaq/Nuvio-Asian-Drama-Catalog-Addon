@@ -1,0 +1,27 @@
+[Unit]
+Description=Asian Drama catalog addon (/opt/drama-addon)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/drama-addon/drama_addon.py
+# TMDB_API_KEY; root-only, read by systemd before dropping privileges.
+EnvironmentFile=/etc/drama-addon.env
+Environment=LISTEN_HOST=127.0.0.1 LISTEN_PORT=5341
+DynamicUser=yes
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+MemoryMax=128M
+StateDirectory=drama-addon
+
+[Install]
+WantedBy=multi-user.target
